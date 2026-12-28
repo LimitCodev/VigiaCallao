@@ -16,7 +16,7 @@ const suave = (x) => 1 - (1 - entre(x, 0, 1)) ** 3;
 const mayus = (s) => s[0].toUpperCase() + s.slice(1);
 const etiqueta = (id, tipo, s) => `#${id} ${T[tipo]} ${Math.floor(s)} s`;
 const poner = (el, t) => { if (el.textContent !== t) el.textContent = t; };
-const estado = (alerta, s) => (alerta ? 'alerta' : s > 0 ? 'dentro' : 'fuera');
+const estado = (monitor, id, alerta) => (alerta ? 'alerta' : monitor.desde.has(id) ? 'dentro' : 'fuera');
 
 /* Pausa. El ritmo baja y sube poco a poco: todo frena, nada se corta */
 let pausado = false, ritmo = 1;
@@ -54,29 +54,48 @@ if (!quieto) $$('details').forEach((d) => {
 /* Portada: el camión entra, se queda, se vuelve alerta y se va */
 const hero = $('[data-hero]'), camion = $('[data-camion]'), etqHero = $('[data-etq]');
 const mHero = new ZoneMonitor([130, 250, 570, 512], 30);
-let tHero = 5.6; // arranca con el camión ya dentro, a 6 segundos del límite
-mHero.desde.set(7, tHero * VELOCIDAD - 24);
+let tHero = 6.4; // arranca como el dibujo del HTML: el camión ya en alerta
+mHero.desde.set(7, tHero * VELOCIDAD - 31);
 function pasoHero(dt) {
   tHero = (tHero + dt) % 13;
   const x = tHero < 10 ? 800 - 600 * suave(tHero / 2.2) : 200 - 700 * entre((tHero - 10) / 1.8, 0, 1) ** 2;
   const [alerta, s] = mHero.update(7, [x + 150, 381], tHero * VELOCIDAD);
   camion.setAttribute('transform', `translate(${x.toFixed(1)} 339)`);
   poner(etqHero, etiqueta(7, 'camion', s));
-  hero.dataset.estado = estado(alerta, s);
+  hero.dataset.estado = estado(mHero, 7, alerta);
 }
+// Señalar o tocar una palabra enciende su pieza del patio
+let apaga;
+const encender = (p) => {
+  clearTimeout(apaga);
+  $$('.pieza').forEach((x) => x.classList.toggle('encendida', x === p));
+  if (p) hero.dataset.ve = p.dataset.pieza; else delete hero.dataset.ve;
+};
 $$('.pieza').forEach((p) => {
-  p.addEventListener('pointerenter', () => { hero.dataset.ve = p.dataset.pieza; });
-  p.addEventListener('pointerleave', () => { delete hero.dataset.ve; });
+  p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') encender(p); });
+  p.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') encender(); });
+  p.addEventListener('click', () => { encender(p); apaga = setTimeout(encender, 2600); });
 });
 
 /* El reloj: cuánto bajaste decide el segundo */
 const reloj = $('.reloj'), escena = $('[data-escena]'), numero = $('[data-numero]'), camionG = $('[data-camion-g]'), etqG = $('[data-etq-g]'), zonaPiso = $('[data-zona-piso]'), pasos = $$('.pasos li');
-let avance = -1, reinicia = true;
+let avance = -1, reinicia = true, vuelo;
+function mandarCaptura(volando) {
+  vuelo?.cancel(); $('.vuela')?.remove();
+  const de = $('svg', camionG).getBoundingClientRect(), a = $('.llegada svg').getBoundingClientRect(), base = escena.getBoundingClientRect();
+  if (!volando) { escena.classList.add('con-foto'); return; }
+  const foto = document.createElement('div'); foto.className = 'vuela'; foto.style.width = `${de.width}px`;
+  foto.append($('svg', camionG).cloneNode(true)); foto.dataset.estado = 'alerta'; escena.append(foto);
+  const k = a.width / de.width * 0.86, en = (r, dx, dy, z) => `translate(${r.left - base.left + dx}px, ${r.top - base.top + dy}px) scale(${z})`;
+  vuelo = foto.animate({ transform: [en(de, 0, 0, 1), `${en(de, -de.width * 0.04, -de.height * 0.35, 1.08)}`, en(a, a.width * 0.07, (a.height - de.height * k) / 2, k)], opacity: [1, 1, 0.9] }, { duration: 800, easing: 'cubic-bezier(.45, 0, .2, 1)' });
+  vuelo.onfinish = () => { escena.classList.add('con-foto'); foto.remove(); };
+}
 function pasoReloj(dt) {
   const r = reloj.getBoundingClientRect(), destino = entre(-r.top / (r.height - innerHeight), 0, 1);
   if (destino === avance && !reinicia) return;
   // Sigue a la página con un poco de inercia, para que la rueda del mouse no lo mueva a tirones
   const p = reinicia || Math.abs(destino - avance) < 0.0004 ? destino : avance + (destino - avance) * Math.min(1, dt * 11);
+  const salto = reinicia;
   avance = p; reinicia = false;
   const w = escena.clientWidth, a = camionG.offsetWidth, z1 = zonaPiso.offsetLeft, z2 = z1 + zonaPiso.offsetWidth;
   const meta = (z1 + z2 - a) / 2;
@@ -85,7 +104,10 @@ function pasoReloj(dt) {
   const s = !dentro ? 0 : p < 0.6 ? 30 * entre((p - 0.1) / 0.5, 0, 1) : 30 + 40 * (p - 0.6);
   const paso = !dentro && p > 0.5 ? 3 : p < 0.2 ? 0 : s < 30 ? 1 : 2;
   camionG.style.transform = `translateX(${x}px)`;
+  const previo = Number(escena.dataset.paso);
   escena.dataset.paso = paso;
+  if (paso >= 2 && (previo < 2 || !escena.classList.contains('con-foto') && !$('.vuela'))) mandarCaptura(previo === 1 && paso === 2 && !salto);
+  if (paso < 2) { vuelo?.cancel(); $('.vuela')?.remove(); escena.classList.remove('con-foto'); }
   camionG.dataset.estado = !dentro ? 'fuera' : paso === 2 ? 'alerta' : 'dentro';
   poner(numero, String(Math.floor(s)));
   poner(etqG, etiqueta(7, 'camion', s));
@@ -94,17 +116,19 @@ function pasoReloj(dt) {
 
 /* Demo. Posiciones en fracción de la losa, para que un giro de pantalla no cambie nada */
 const losa = $('[data-losa]'), zonaEl = $('[data-zona]'), lista = $('[data-lista]'), voz = $('[data-voz]');
-const angosto = losa.clientWidth < 600;
-const zona = angosto ? { x: 0.1, y: 0.2, w: 0.7, h: 0.44 } : { x: 0.3, y: 0.2, w: 0.5, h: 0.48 };
-const PARTIDA = angosto ? { 7: [0.45, 0.42], 12: [0.3, 0.88], 23: [0.78, 0.8] } : { 7: [0.56, 0.4], 12: [0.24, 0.86], 23: [0.8, 0.84] };
-const ANCHO = angosto ? { camion: 0.46, bus: 0.36, auto: 0.2 } : { camion: 0.3, bus: 0.23, auto: 0.12 };
+const angosto = losa.clientWidth < losa.clientHeight * 1.2;
+const zona = angosto ? { x: 0.08, y: 0.04, w: 0.74, h: 0.68 } : { x: 0.3, y: 0.08, w: 0.5, h: 0.66 };
+const PUESTO = { 7: 0.19, 12: 0.48, 23: 0.74 }; // cada uno en su fila de la zona: nadie tapa el reloj de otro
+const enPuesto = (id) => [zona.x + zona.w / 2, zona.y + zona.h * PUESTO[id]];
+const PARTIDA = { 7: enPuesto(7), 12: angosto ? [0.17, 0.9] : [0.17, 0.89], 23: [angosto ? 0.75 : 0.87, 0.9] };
+const ANCHO = angosto ? { camion: 0.4, bus: 0.3, auto: 0.17 } : { camion: 0.29, bus: 0.22, auto: 0.12 };
 const monitor = new ZoneMonitor([], 30);
 const alertas = [];
 let tDemo = 0;
 const vehiculos = $$('[data-veh]').map((el) => {
   const id = Number(el.dataset.veh), tipo = el.dataset.tipo;
   el.style.width = `${ANCHO[tipo] * 100}%`;
-  return { el, id, tipo, etq: $('.etq-v', el), pos: PARTIDA[id], casa: tipo === 'camion' ? [0.5, 0.88] : PARTIDA[id] };
+  return { el, id, tipo, etq: $('.etq-v', el), pos: PARTIDA[id], casa: tipo === 'camion' ? [0.52, 0.9] : PARTIDA[id] };
 });
 function pintarZona() {
   zona.w = entre(zona.w, 0.25, 0.96); zona.h = entre(zona.h, 0.2, 0.96);
@@ -153,7 +177,7 @@ const dentro = ([x, y]) => x >= zona.x && x <= zona.x + zona.w && y >= zona.y &&
 const aSuSitio = () => { zonaMeta = zonaCasa; };
 for (const v of vehiculos) {
   arrastrar(v.el, (dx, dy) => { v.meta = null; v.pos = [v.pos[0] + dx, v.pos[1] + dy]; pintarVehiculo(v); },
-    () => { v.meta = dentro(v.meta ?? v.pos) ? [...v.casa] : [zona.x + zona.w / 2, zona.y + zona.h / 2]; });
+    () => { v.meta = dentro(v.meta ?? v.pos) ? [...v.casa] : enPuesto(v.id); });
   pintarVehiculo(v);
 }
 arrastrar($('[data-mover]'), (dx, dy) => { zonaMeta = null; zona.x += dx; zona.y += dy; pintarZona(); }, aSuSitio);
@@ -178,26 +202,31 @@ function pintarAlertas() {
       $('b', li).textContent = `${mayus(T[a.tipo])} #${a.track}`;
       $('button', li).textContent = T.atender;
       $('button', li).setAttribute('aria-label', `${T.atender}: ${T[a.tipo]} #${a.track}`);
-      $('button', li).onclick = () => { a.estado = 'resolved'; pintarAlertas(); };
+      // Si el vehículo siguiera dentro, la regla crearía otra alerta: atender es mandarlo fuera, y se cierra al cruzar la línea
+      $('button', li).onclick = () => { const v = vehiculos.find((x) => x.id === a.track); a.atendida = true; v.meta = [...v.casa]; };
       lista.prepend(li);
       if (!quieto) li.animate({ height: ['0px', `${li.offsetHeight}px`], opacity: [0, 1], transform: ['translateX(60px)', 'none'] }, { duration: 450, easing: CURVA });
     }
     poner($('span', li), `${a.segundos} s`);
+    $('button', li).disabled = !!a.atendida;
   }
 }
 function pasoDemo(dt) {
   tDemo += dt * VELOCIDAD;
-  let hay = false;
+  let hay = false, cambia = false;
   for (const v of vehiculos) {
     const [alerta, s] = monitor.update(v.id, v.pos, tDemo);
-    v.el.dataset.estado = estado(alerta, s);
+    v.el.dataset.estado = estado(monitor, v.id, alerta);
     poner(v.etq, etiqueta(v.id, v.tipo, s));
+    for (const a of alertas) if (a.track === v.id && a.atendida && a.estado === 'active') {
+      if (!monitor.desde.has(v.id)) { a.estado = 'resolved'; cambia = true; } else if (!v.meta) { a.atendida = false; cambia = true; } // la persona lo retuvo dentro
+    }
     if (!alerta) continue;
     hay = true;
     if (recibir(alertas, { track: v.id, tipo: v.tipo, segundos: s })) voz.textContent = T.voz(`${T[v.tipo]} #${v.id}`, Math.floor(s));
   }
   zonaEl.classList.toggle('alerta', hay);
-  if (hay) pintarAlertas();
+  if (hay || cambia) pintarAlertas();
 }
 pintarZona(); pasoDemo(0);
 if (!quieto) { // los vehículos llegan manejando la primera vez que se ve la losa
@@ -207,24 +236,29 @@ if (!quieto) { // los vehículos llegan manejando la primera vez que se ve la lo
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { for (const v of vehiculos) v.meta ??= [...PARTIDA[v.id]]; o.disconnect(); } }, { threshold: 0.35 }).observe(losa);
 }
 
-/* Recreación de la pestaña Demo: «Iniciar demo» manda una alerta cada 5 s, como backend/routes/alerts.py */
+/* Recreación de la pestaña Demo: «Iniciar demo» manda 10 alertas, una cada 5 s; el programa espera entre 5 y 10 (backend/routes/alerts.py) */
 const consola = $('[data-consola]'), ALERTAS = [['camion', 'Camión', 30], ['bus', 'Bus', 42], ['auto', 'Auto', 36]];
-let llegadas = 0, enDemo = false, faltan = 0;
+let llegadas = 0, quedan = 0, faltan = 0;
+const inicia = $('[data-inicia]');
+const marcaInicia = () => inicia.setAttribute('aria-disabled', quedan > 0);
 function alertaConsola() {
   const [foto, nombre, seg] = ALERTAS[llegadas % 3];
   llegadas += 1;
   poner($('[data-r-n]'), `#${llegadas} detectada`); poner($('[data-r-que]'), `${nombre} detenido`); poner($('[data-r-s]'), `${seg}s`);
   $$('[data-foto]').forEach((u) => u.classList.toggle('si', u.dataset.foto === foto));
   consola.classList.add('con-alerta');
+  if (!quieto) $('.r-alerta > div').animate({ transform: ['translateX(34px)', 'none'], opacity: [0, 1] }, { duration: 420, easing: CURVA });
   if (!quieto) $('.r-marco').animate({ transform: ['scale(1.35)', 'none'], opacity: [0, 1] }, { duration: 600, easing: CURVA });
 }
-$('[data-inicia]').addEventListener('click', () => { if (!enDemo) { enDemo = true; faltan = 5; alertaConsola(); } });
+inicia.addEventListener('click', () => { if (!quedan) { quedan = 9; faltan = 5; alertaConsola(); marcaInicia(); } });
 $('[data-simula]').addEventListener('click', alertaConsola);
-function pasoConsola(dt) { if (enDemo && (faltan -= dt) <= 0) { faltan = 5; alertaConsola(); } }
+function pasoConsola(dt) { if (quedan && (faltan -= dt) <= 0) { faltan = 5; quedan -= 1; alertaConsola(); marcaInicia(); } }
 
 /* Un solo bucle, y solo para lo que está en pantalla */
 const baja = matchMedia('(max-height: 599px)'); // celular echado: la escena fija no cabe y se leen los cuadros quietos
-const modo = () => { raiz.classList.toggle('viva', !quieto && !baja.matches); reinicia = true; };
+const grande = parseFloat(getComputedStyle(raiz).fontSize) > 22;
+raiz.classList.toggle('grande', grande);
+const modo = () => { raiz.classList.toggle('viva', !quieto && !baja.matches && !grande); reinicia = true; };
 modo();
 const visibles = new Set();
 const mira = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target))));
@@ -234,18 +268,22 @@ const sombra = $('.sombra').getAnimations()[0];
 let antes = performance.now();
 (function bucle(t) {
   const dt = Math.min(0.1, Math.max(0, (t - antes) / 1000)); antes = t; // el navegador detiene rAF con la pestaña oculta
-  if (!quieto && !baja.matches && visibles.has(reloj)) pasoReloj(dt);
+  if (raiz.classList.contains('viva') && visibles.has(reloj)) pasoReloj(dt);
   const meta = pausado ? 0 : 1;
   if (ritmo !== meta) {
     ritmo = Math.abs(meta - ritmo) < 0.02 ? meta : ritmo + (meta - ritmo) * Math.min(1, dt * 7);
     if (sombra) sombra.playbackRate = ritmo;
   }
   conducir(dt); // lo que pide la persona se mueve aunque esté en pausa, y lo empezado termina
-  if (ritmo > 0) {
-    if (!quieto && visibles.has(hero)) pasoHero(dt * ritmo);
-    if (visibles.has(losa)) pasoDemo(dt * ritmo);
-    if (!quieto && visibles.has(consola)) pasoConsola(dt * ritmo);
-  }
+  if (ritmo > 0 && !quieto && visibles.has(hero)) pasoHero(dt * ritmo);
+  if (visibles.has(losa)) pasoDemo(dt * ritmo); // en pausa el tiempo no corre, pero la zona sigue respondiendo
+  if (ritmo > 0 && visibles.has(consola)) pasoConsola(dt * ritmo);
   requestAnimationFrame(bucle);
 })(antes);
 addEventListener('resize', modo);
+
+/* Cambiar de idioma deja en la misma parte de la página */
+$('nav a[hreflang]').addEventListener('click', (e) => {
+  const parte = $$('main section[id]').findLast((x) => x.getBoundingClientRect().top < innerHeight / 2);
+  e.currentTarget.hash = parte ? parte.id : '';
+});

@@ -10,7 +10,7 @@
 
 ![Finalista del Reto Callao Tech 2026](https://img.shields.io/badge/Reto_Callao_Tech_2026-finalista-F6BD16?labelColor=23282D)
 ![Python 3.10 o más nuevo](https://img.shields.io/badge/Python-3.10+-1B3A6B?labelColor=23282D)
-![Flutter 3.19 o más nuevo](https://img.shields.io/badge/Flutter-3.19+-1B3A6B?labelColor=23282D)
+![Flutter 3.38 o más nuevo](https://img.shields.io/badge/Flutter-3.38+-1B3A6B?labelColor=23282D)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-1B3A6B?labelColor=23282D)](LICENSE)
 
 Analítica de video en tiempo real para el Puerto del Callao. Detecta vehículos (autos, buses y camiones) que se
@@ -32,7 +32,7 @@ Congreso de la República del Perú.
 
 1. **Entra.** El programa le pone un número a cada vehículo y arranca un reloj solo para él.
 2. **Se queda.** El reloj sigue mientras esté dentro de la zona, aunque avance un poco. Si sale, vuelve a cero.
-3. **Avisa.** A los 30 segundos llega una alerta con captura a la consola. Si sigue ahí, no se repite: el registro suma sus segundos.
+3. **Avisa.** A los 30 segundos llega una alerta con captura a la consola. Mientras la alerta siga activa no se repite: el registro suma sus segundos.
 
 Puedes mover los vehículos, la zona y el límite en la [simulación de la página](https://limitcodev.github.io/VigiaCallao/#probar).
 
@@ -40,7 +40,7 @@ Puedes mover los vehículos, la zona y el límite en la [simulación de la pági
 
 ### Sin cámara: modo demo
 
-Requisitos: Python 3.10+ y Flutter 3.19+ (Dart 3.3+).
+Requisitos: Python 3.10+ y Flutter 3.38.4+ (Dart 3.10.3+). En Windows, activa el entorno con `.venv\Scripts\activate`.
 
 ```bash
 git clone https://github.com/LimitCodev/VigiaCallao
@@ -56,7 +56,7 @@ En otra terminal, desde `VigiaCallao/`:
 cd frontend
 cp .env.example .env
 flutter pub get
-flutter run -d linux            # o -d windows / -d macos
+flutter run -d linux            # o -d windows
 ```
 
 Entra con un usuario de prueba y abre la pestaña **Demo**: llama a `POST /api/demo/start` y genera alertas de prueba.
@@ -92,8 +92,8 @@ Los usuarios de prueba están fijos en `backend/routes/auth.py` y son solo para 
    cd ml
    python -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt
-   python get_test_video.py   # comprueba que exista test_video/demo.mp4
-   python calibrate.py        # marca la zona restringida y copia RESTRICTED_ZONE al .env
+   cp ../backend/static/demo/demo.mp4 test_video/demo.mp4   # o pon ahí tu video
+   python calibrate.py        # marca dos esquinas y pega en .env el RESTRICTED_ZONE que imprime
    python main.py             # pulsa q para salir
    ```
 
@@ -104,7 +104,7 @@ Los usuarios de prueba están fijos en `backend/routes/auth.py` y son solo para 
    ```bash
    cd frontend
    flutter pub get
-   flutter run -d linux       # o -d windows / -d macos
+   flutter run -d linux       # o -d windows
    ```
 
 </details>
@@ -124,7 +124,10 @@ Los usuarios de prueba están fijos en `backend/routes/auth.py` y son solo para 
 - Analiza un video a la vez, con una sola zona rectangular.
 - Si el detector pierde de vista a un vehículo, su reloj empieza de nuevo.
 - La captura guarda el cuadro completo: si se ve una placa o una persona, queda en la imagen.
-- El acceso a la consola es de demostración y la API no pide clave para leer alertas ni para cambiar su estado: no la expongas a internet.
+- El acceso a la consola es de demostración y la API no pide clave para leer alertas ni para cambiar su estado. Además escucha en toda la red local con el
+  depurador de Flask activo: úsala solo en una red de confianza.
+- Si el operador atiende la alerta y el vehículo sigue dentro, se crea otra.
+- Al reiniciar el detector, los números de vehículo pueden repetirse: atiende antes las alertas activas.
 - La consola recibe la alerta al momento, pero no ve crecer sus segundos en vivo.
 - Con un archivo de video, el reloj mide el tiempo de proceso, no el del video.
 - Todavía no hay una medición publicada de aciertos y errores.
@@ -212,4 +215,5 @@ La letra es [Overpass](https://github.com/RedHatOfficial/Overpass), con licencia
 
 Hecho por [Alex Josue Ynocencio Callirgos](https://github.com/LimitCodev).
 
-[MIT](LICENSE) © 2026 Alex Josue Ynocencio Callirgos
+[MIT](LICENSE) © 2026 Alex Josue Ynocencio Callirgos. El detector, [Ultralytics YOLO](https://github.com/ultralytics/ultralytics),
+tiene su propia licencia: AGPL-3.0 o comercial.

@@ -68,7 +68,7 @@
   <pattern id="rayas-rojas" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="44" fill="#DC0000"/></pattern>
 </svg>
 
-<div class="sombra" aria-hidden="true"><svg viewBox="0 0 520 900" preserveAspectRatio="xMidYMid meet"><path d="M56 250h54v400H56zM410 250h54v400h-54zM0 372h520v30H0zM0 498h520v30H0z"/><path d="M214 352h92v196h-92z"/><path d="M166 416h188v68H166z"/></svg></div>
+<div class="sombra" aria-hidden="true"><svg viewBox="0 0 520 900" preserveAspectRatio="xMidYMid meet"><path d="M56 250h54v400H56zM410 250h54v400h-54zM0 372h520v26H0zM0 502h520v26H0z"/><path d="M222 366h76v168h-76z"/><path d="M168 398l-26-34M352 398l26-34M168 502l-26 34M352 502l26 34" stroke="#000" stroke-width="7"/><path d="M120 316h22v268h-22zM150 316h22v268h-22zM180 316h22v268h-22zM318 316h22v268h-22zM348 316h22v268h-22zM378 316h22v268h-22zM120 316h280v14H120zM120 570h280v14H120z"/></svg></div>
 <header class="cabecera">
   <a class="marca" href="#contenido"><img src="../site/icono.svg" width="34" height="34" alt=""><span>VigíaCallao</span></a>
   <nav aria-label="Main">
@@ -85,7 +85,7 @@
 <section class="portada">
   <div class="dicho">
     <h1><span>30 seconds in the zone.</span> <span>You’ve got the alert.</span></h1>
-    <p class="frase">VigíaCallao watches a port camera, <span class="pieza" data-pieza="reloj">times every vehicle</span> inside <span class="pieza" data-pieza="zona">the restricted zone</span>, and <span class="pieza" data-pieza="aviso">alerts the operator</span> with a snapshot.</p>
+    <p class="frase">VigíaCallao watches a camera, <button type="button" class="pieza" data-pieza="reloj">times every vehicle</button> inside <button type="button" class="pieza" data-pieza="zona">the restricted zone</button>, and <button type="button" class="pieza" data-pieza="aviso">alerts the operator</button> with a snapshot.</p>
     <p class="acciones"><a class="boton" href="#probar">Try the zone</a><a class="boton linea" href="https://github.com/LimitCodev/VigiaCallao">See the code</a></p>
   </div>
   <div class="patio" data-hero data-estado="alerta">
@@ -115,11 +115,11 @@
     <ol class="pasos">
       <li><h3>It pulls in. Its clock starts</h3><p>The tracker calls it number 7. Every vehicle gets its own.</p><svg class="cuadro" viewBox="-60 -60 420 190" aria-hidden="true"><rect class="z" x="30" y="-46" width="400" height="172"/><use href="#camion" width="300" height="84"/><rect class="caja-det ambar" x="-9" y="-9" width="318" height="102"/><g class="etq ambar"><rect x="-10" y="-40" width="184" height="30"/><text x="0" y="-19">#7 truck 0 s</text></g></svg></li>
       <li><h3>It stays. The clock keeps running</h3><p>Keep scrolling: on this page, scrolling is time. Amber means “inside and counting”.</p><svg class="cuadro" viewBox="-60 -60 420 190" aria-hidden="true"><rect class="z" x="-46" y="-46" width="392" height="172"/><use href="#camion" width="300" height="84"/><rect class="caja-det ambar" x="-9" y="-9" width="318" height="102"/><g class="etq ambar"><rect x="-10" y="-40" width="204" height="30"/><text x="0" y="-19">#7 truck 18 s</text></g></svg></li>
-      <li><h3>At 30, the operator sees it</h3><p>One alert arrives with a snapshot. If the truck stays, it does not repeat.</p><svg class="cuadro" viewBox="-60 -60 420 190" aria-hidden="true"><rect class="z roja" x="-46" y="-46" width="392" height="172"/><use href="#camion" width="300" height="84"/><rect class="caja-det roja" x="-9" y="-9" width="318" height="102"/><g class="etq roja"><rect x="-10" y="-40" width="204" height="30"/><text x="0" y="-19">#7 truck 30 s</text></g></svg></li>
+      <li><h3>At 30, the operator sees it</h3><p>One alert arrives with a snapshot. While it stays active, it does not repeat.</p><svg class="cuadro" viewBox="-60 -60 420 190" aria-hidden="true"><rect class="z roja" x="-46" y="-46" width="392" height="172"/><use href="#camion" width="300" height="84"/><rect class="caja-det roja" x="-9" y="-9" width="318" height="102"/><g class="etq roja"><rect x="-10" y="-40" width="204" height="30"/><text x="0" y="-19">#7 truck 30 s</text></g></svg></li>
       <li><h3>It leaves. Back to zero</h3><p>The alert waits for the operator to resolve it. A vehicle just passing through never raises one.</p><svg class="cuadro" viewBox="-60 -60 420 190" aria-hidden="true"><rect class="z" x="150" y="-46" width="300" height="172"/><use href="#camion" x="-40" width="300" height="84"/><rect class="caja-det verde" x="-49" y="-9" width="318" height="102"/><g class="etq verde"><rect x="-50" y="-40" width="184" height="30"/><text x="-40" y="-19">#7 truck 0 s</text></g></svg></li>
     </ol>
     <div class="ficha-alerta" aria-hidden="true">
-      <p class="titulo-consola">Operator console</p><p class="sin-alertas">No active alerts</p>
+      <p class="titulo-consola">Operator console <small>Simulation</small></p><p class="sin-alertas">No active alerts</p>
       <div class="llegada">
       <svg viewBox="-40 -52 380 178"><rect x="-40" y="-52" width="380" height="178" fill="#6E7174"/><rect x="-26" y="-46" width="352" height="166" fill="url(#rayas)" opacity=".55"/><use href="#camion" width="300" height="84"/><rect x="-9" y="-9" width="318" height="102" fill="none" stroke="#DC0000" stroke-width="6"/></svg>
       <p><b>Truck</b><i>Active</i></p><p class="datos">Restricted zone, Pier 5<br><span>30 seconds</span></p>
@@ -134,8 +134,9 @@
       <h2 id="t-probar" data-gesto="pinta">Put the bus in the zone and watch its clock</h2>
       <p>Move the vehicles, the zone or the limit. The program’s own rule decides, ported to JavaScript. The vehicles are simulated and time runs five times faster.</p>
     </div>
+    <noscript><p>The simulation needs JavaScript. The rest of the page reads fine without it.</p></noscript>
     <div class="consola" data-gesto="baja">
-      <div class="losa" data-losa>
+      <div class="losa" data-losa data-aviso-pausa="Paused: the clocks are stopped">
         <div class="zona" data-zona>
           <button type="button" class="asa mover" data-mover aria-describedby="ayuda">Restricted zone</button>
           <button type="button" class="asa talla" data-talla aria-label="Resize the zone. Use the arrow keys."><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M18 6 6 18M18 13l-5 5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></button>
@@ -150,17 +151,16 @@
         <h3>Active alerts <span data-cuenta>0</span></h3>
         <ul data-lista></ul>
         <p class="vacio" data-vacio>No active alerts. Leave a vehicle in the zone.</p>
-        <noscript><p>The simulation needs JavaScript. The rest of the page reads fine without it.</p></noscript>
       </div>
     </div>
-    <p class="ayuda" id="ayuda">With a keyboard: pick a vehicle or the zone with Tab and move it with the arrow keys. Enter or a tap drives the vehicle into the zone or out of it; on the zone, it puts it back in place.</p>
+    <p class="ayuda" id="ayuda">With a keyboard: pick a vehicle or the zone with Tab and move it with the arrow keys. Enter or a tap drives the vehicle into the zone or out of it; on the zone, it puts it back in place. “Resolve” sends the vehicle out.</p>
     <p class="solo-lector" aria-live="polite" data-voz></p>
   </div>
 </section>
 
 <div class="tramo">
 <div class="ruta" aria-hidden="true"><svg viewBox="0 0 84 300"><g transform="translate(0 300) rotate(-90)"><use href="#camion" width="300" height="84"/></g></svg></div>
-<section class="prueba" aria-labelledby="t-prueba">
+<section class="prueba" id="prueba" aria-labelledby="t-prueba">
   <div class="ancho">
     <div class="premio">
       <h2 id="t-prueba" data-gesto="pinta">Reto Callao Tech 2026 finalist</h2>
@@ -183,7 +183,7 @@
   <div class="ancho">
     <div>
       <h2 id="t-usarlo" data-gesto="pinta">See it alert on your machine, no camera needed</h2>
-      <p>Demo mode creates test alerts and sends them to the console. You need Python 3.10 and Flutter 3.19, or newer.</p>
+      <p>Demo mode creates test alerts and sends them to the console. You need Python 3.10 and Flutter 3.38, or newer.</p>
       <p><a href="https://github.com/LimitCodev/VigiaCallao#empezar">The steps to connect your own camera are in the README (Spanish)</a></p>
     </div>
     <figure class="recrea" data-consola data-gesto="entra">
@@ -198,7 +198,7 @@
           </div>
         </div>
       </div>
-      <figcaption>Recreation of the Demo tab, with made-up data. Press “Iniciar demo” (start demo).</figcaption>
+      <figcaption>Simplified recreation of the Demo tab, with made-up data. Press “Iniciar demo” (start demo).</figcaption>
     </figure>
     <div class="terminal" data-gesto="baja">
       <div class="dos"><pre tabindex="0" aria-label="Commands for demo mode: Terminal 1: backend"><code><span># Terminal 1: backend</span>
@@ -222,18 +222,18 @@ flutter run -d linux</code></pre></div>
     <h2 id="t-preguntas" data-gesto="pinta">Before you let it watch</h2>
     <div class="lista-preguntas">
       <details open data-gesto="entra" style="--i:1"><summary>Does it read plates or recognize people?</summary><div class="resp"><p>No. It looks for three things: cars, buses and trucks. But the alert snapshot stores the whole frame, so any plate or person visible in it is stored too. Keep that in mind when you frame the shot.</p></div></details>
-      <details data-gesto="entra" style="--i:2"><summary>Is it ready for a working port?</summary><div class="resp"><p>Not yet. Today it handles one video at a time with one rectangular zone, the console uses demo accounts, and reading or changing alerts isn’t password-protected. It is good for trying the idea, not for leaving open on the internet.</p></div></details>
+      <details data-gesto="entra" style="--i:2"><summary>Is it ready for a working port?</summary><div class="resp"><p>Not yet. Today it handles one video at a time with one rectangular zone, the console uses demo accounts, and reading or changing alerts isn’t password-protected. It is good for trying the idea, not for running on an open network.</p></div></details>
       <details data-gesto="entra" style="--i:3"><summary>Do I need new cameras?</summary><div class="resp"><p>Not if yours streams over RTSP: put its address in the settings. It also reads a video file.</p></div></details>
       <details data-gesto="entra" style="--i:4"><summary>What if the truck creeps forward to dodge the count?</summary><div class="resp"><p>It still counts. The clock measures time inside the zone, not standing still. It resets only when the truck leaves.</p></div></details>
       <details data-gesto="entra" style="--i:5"><summary>What if the camera loses sight of it?</summary><div class="resp"><p>Its clock is cleared and starts over when it reappears. If something often blocks the zone, pick another angle.</p></div></details>
-      <details data-gesto="entra" style="--i:6"><summary>What does it cost?</summary><div class="resp"><p>The code is free and open under the MIT license. The YOLO detector comes from Ultralytics and has its own license: check it before commercial use.</p></div></details>
+      <details data-gesto="entra" style="--i:6"><summary>What does it cost?</summary><div class="resp"><p>The code is free and open under the MIT license. The YOLO detector comes from Ultralytics under AGPL-3.0 or a commercial license: check it before commercial use.</p></div></details>
     </div>
   </div>
 </section>
 
 </div>
 
-<section class="cierre" aria-labelledby="t-cierre">
+<section class="cierre" id="cierre" aria-labelledby="t-cierre">
   <div class="ancho">
     <h2 id="t-cierre" data-gesto="pinta">The next one to linger is already on the clock</h2>
     <p class="acciones"><a class="boton" href="https://github.com/LimitCodev/VigiaCallao">See the code</a><a class="boton linea" href="#probar">Try the zone</a></p>
