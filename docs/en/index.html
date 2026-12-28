@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://limitcodev.github.io/VigiaCallao/en/">
 <link rel="alternate" hreflang="x-default" href="https://limitcodev.github.io/VigiaCallao/">
 <meta name="theme-color" content="#D8D5CA">
+<script>document.documentElement.classList.add("js",...(matchMedia("(prefers-reduced-motion: reduce)").matches?[]:["mueve"]))</script>
 <link rel="icon" href="../site/icono.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="30 seconds in the zone. You’ve got the alert.">
@@ -67,13 +68,13 @@
   <pattern id="rayas-rojas" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="44" fill="#DC0000"/></pattern>
 </svg>
 
+<div class="sombra" aria-hidden="true"><svg viewBox="0 0 520 900" preserveAspectRatio="xMidYMid meet"><path d="M56 250h54v400H56zM410 250h54v400h-54zM0 372h520v30H0zM0 498h520v30H0z"/><path d="M214 352h92v196h-92z"/><path d="M166 416h188v68H166z"/></svg></div>
 <header class="cabecera">
   <a class="marca" href="#contenido"><img src="../site/icono.svg" width="34" height="34" alt=""><span>VigíaCallao</span></a>
   <nav aria-label="Main">
     <a href="#reloj">The clock</a>
     <a href="#usarlo">Run it</a>
     <a href="#preguntas">Questions</a>
-    <a href="https://github.com/LimitCodev/VigiaCallao">GitHub</a>
     <a href="../" hreflang="es" lang="es">Español</a>
   </nav>
   <a class="boton chico" href="#probar">Try<span>&nbsp;the zone</span></a>
@@ -84,7 +85,7 @@
 <section class="portada">
   <div class="dicho">
     <h1><span>30 seconds in the zone.</span> <span>You’ve got the alert.</span></h1>
-    <p class="frase">VigíaCallao watches a port camera, times every vehicle inside the restricted zone, and alerts the operator with a snapshot.</p>
+    <p class="frase">VigíaCallao watches a port camera, <span class="pieza" data-pieza="reloj">times every vehicle</span> inside <span class="pieza" data-pieza="zona">the restricted zone</span>, and <span class="pieza" data-pieza="aviso">alerts the operator</span> with a snapshot.</p>
     <p class="acciones"><a class="boton" href="#probar">Try the zone</a><a class="boton linea" href="https://github.com/LimitCodev/VigiaCallao">See the code</a></p>
   </div>
   <div class="patio" data-hero data-estado="alerta">
@@ -92,10 +93,10 @@
       <g id="fila-a">
         <use href="#contenedor" x="14" y="-50" width="60" height="240"/><use href="#contenedor" x="82" y="-62" width="60" height="240" style="--caja:#5B6B73"/><use href="#contenedor" x="150" y="-50" width="60" height="240" style="--caja:#EDEADF"/><use href="#contenedor" x="218" y="-46" width="60" height="240"/><use href="#contenedor" x="286" y="-56" width="60" height="240" style="--caja:#3E5F6B"/><use href="#contenedor" x="422" y="-50" width="60" height="240"/><use href="#contenedor" x="490" y="-60" width="60" height="240" style="--caja:#5B6B73"/><use href="#contenedor" x="558" y="-48" width="60" height="240"/><use href="#contenedor" x="626" y="-54" width="60" height="240" style="--caja:#EDEADF"/>
       </g>
-      <g>
+      <g id="fila-b">
         <use href="#contenedor" x="14" y="572" width="60" height="240" style="--caja:#3E5F6B"/><use href="#contenedor" x="82" y="580" width="60" height="240"/><use href="#contenedor" x="218" y="570" width="60" height="240" style="--caja:#EDEADF"/><use href="#contenedor" x="286" y="578" width="60" height="240"/><use href="#contenedor" x="354" y="572" width="60" height="240" style="--caja:#5B6B73"/><use href="#contenedor" x="422" y="582" width="60" height="240"/><use href="#contenedor" x="558" y="574" width="60" height="240" style="--caja:#3E5F6B"/><use href="#contenedor" x="626" y="570" width="60" height="240"/>
       </g>
-      <g class="zona-svg"><rect class="trama" x="130" y="250" width="440" height="262" fill="url(#rayas)"/><rect class="trama roja" x="130" y="250" width="440" height="262" fill="url(#rayas-rojas)"/><rect x="180" y="300" width="340" height="162" fill="#D8D5CA"/><rect class="borde" x="130" y="250" width="440" height="262"/></g>
+      <g class="zona-svg"><rect class="trama" x="130" y="250" width="440" height="262" fill="url(#rayas)"/><rect class="trama roja" x="130" y="250" width="440" height="262" fill="url(#rayas-rojas)"/><rect x="180" y="300" width="340" height="162" fill="#D8D5CA"/><rect class="borde" pathLength="1" x="130" y="250" width="440" height="262"/></g>
       <g data-camion transform="translate(200 339)"><use href="#camion" width="300" height="84"/><rect class="caja-det" x="-9" y="-9" width="318" height="102"/><g class="etq"><rect x="-10" y="-38" width="204" height="30"/><text x="0" y="-17" data-etq>#7 truck 31 s</text></g></g>
     </svg>
     <div class="aviso" data-aviso><b>New alert</b><span>Truck #7, 30 s in the zone</span><span>Pier 5</span></div>
@@ -130,10 +131,10 @@
 <section class="probar" id="probar" aria-labelledby="t-probar">
   <div class="ancho">
     <div class="encabezado">
-      <h2 id="t-probar">Put the bus in the zone and watch its clock</h2>
+      <h2 id="t-probar" data-gesto="pinta">Put the bus in the zone and watch its clock</h2>
       <p>Move the vehicles, the zone or the limit. The program’s own rule decides, ported to JavaScript. The vehicles are simulated and time runs five times faster.</p>
     </div>
-    <div class="consola">
+    <div class="consola" data-gesto="baja">
       <div class="losa" data-losa>
         <div class="zona" data-zona>
           <button type="button" class="asa mover" data-mover aria-describedby="ayuda">Restricted zone</button>
@@ -152,24 +153,26 @@
         <noscript><p>The simulation needs JavaScript. The rest of the page reads fine without it.</p></noscript>
       </div>
     </div>
-    <p class="ayuda" id="ayuda">On a keyboard: Tab to a vehicle or the zone and move it with the arrow keys. Enter puts the vehicle in or out of the zone.</p>
+    <p class="ayuda" id="ayuda">With a keyboard: pick a vehicle or the zone with Tab and move it with the arrow keys. Enter or a tap drives the vehicle into the zone or out of it; on the zone, it puts it back in place.</p>
     <p class="solo-lector" aria-live="polite" data-voz></p>
   </div>
 </section>
 
+<div class="tramo">
+<div class="ruta" aria-hidden="true"><svg viewBox="0 0 84 300"><g transform="translate(0 300) rotate(-90)"><use href="#camion" width="300" height="84"/></g></svg></div>
 <section class="prueba" aria-labelledby="t-prueba">
   <div class="ancho">
     <div class="premio">
-      <h2 id="t-prueba">Reto Callao Tech 2026 finalist</h2>
-      <p>A challenge run by the Science, Innovation and Technology Committee of the Congress of Peru.</p>
-      <p>Designed for the cameras the port already has. It speaks up only when someone stays.</p>
+      <h2 id="t-prueba" data-gesto="pinta">Reto Callao Tech 2026 finalist</h2>
+      <p data-gesto="entra">A challenge run by the Science, Innovation and Technology Committee of the Congress of Peru.</p>
+      <p data-gesto="entra" style="--i:1">Designed for the cameras the port already has. It speaks up only when someone stays.</p>
     </div>
-    <div class="placa">
+    <div class="placa" data-gesto="baja">
       <h3>What makes it go off</h3>
       <dl>
-        <div><dt>30 s</dt><dd>inside the zone before it alerts. One variable changes it. <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/ml/config.py">ml/config.py</a></dd></div>
-        <div><dt>10</dt><dd>frames per second is the processing target. <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/ml/main.py">ml/main.py</a></dd></div>
-        <div><dt>1</dt><dd>active alert per vehicle. The record adds up its seconds instead of repeating it. <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/backend/routes/alerts.py">alerts.py</a></dd></div>
+        <div class="fila" data-gesto="rueda" style="--i:1"><dt><span>30 s</span></dt><dd>inside the zone before it alerts. One variable changes it. <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/ml/config.py">ml/config.py</a></dd></div>
+        <div class="fila" data-gesto="rueda" style="--i:2"><dt><span>10</span></dt><dd>frames per second is the processing target. <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/ml/main.py">ml/main.py</a></dd></div>
+        <div class="fila" data-gesto="rueda" style="--i:3"><dt><span>1</span></dt><dd>active alert per vehicle. The record adds up its seconds instead of repeating it. <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/backend/routes/alerts.py">alerts.py</a></dd></div>
       </dl>
       <p>These are defaults, not results. The repo does not include an accuracy measurement yet.</p>
     </div>
@@ -179,20 +182,36 @@
 <section class="usarlo" id="usarlo" aria-labelledby="t-usarlo">
   <div class="ancho">
     <div>
-      <h2 id="t-usarlo">See it alert on your machine, no camera needed</h2>
+      <h2 id="t-usarlo" data-gesto="pinta">See it alert on your machine, no camera needed</h2>
       <p>Demo mode creates test alerts and sends them to the console. You need Python 3.10 and Flutter 3.19, or newer.</p>
       <p><a href="https://github.com/LimitCodev/VigiaCallao#empezar">The steps to connect your own camera are in the README (Spanish)</a></p>
     </div>
-    <div class="terminal">
-      <pre tabindex="0" aria-label="Commands for demo mode"><code>git clone https://github.com/LimitCodev/VigiaCallao
+    <figure class="recrea" data-consola data-gesto="entra">
+      <div class="ventana" lang="es" role="group" aria-label="Recreation of the console">
+        <div class="r-lado" aria-hidden="true"><b>VigíaCallao</b><small>Centro de Control</small><ul><li>Dashboard</li><li>Alertas</li><li>Historial</li><li>Cámaras</li><li class="r-aqui">Demo</li></ul><small class="r-vivo">Tiempo real activo</small></div>
+        <div class="r-cuerpo">
+          <div class="r-barra"><span>MODO DEMOSTRACIÓN</span><button type="button" class="r-inicia" data-inicia>Iniciar demo</button><button type="button" class="r-simula" data-simula>Simular alerta</button></div>
+          <p class="r-titulo">Vigía Callao — Demo en vivo</p>
+          <div class="r-panel">
+            <p class="r-espera"><i></i>Esperando alertas...</p>
+            <div class="r-alerta"><svg class="r-foto" viewBox="-40 -52 380 178" aria-hidden="true"><rect x="-40" y="-52" width="380" height="178" fill="#6E7174"/><rect x="-26" y="-46" width="352" height="166" fill="url(#rayas)" opacity=".55"/><use data-foto="camion" href="#camion" width="300" height="84"/><use data-foto="bus" href="#bus" width="300" height="96" y="-6"/><use data-foto="auto" href="#auto" width="200" height="97" x="50" y="-7"/><rect class="r-marco" x="-9" y="-9" width="318" height="102" fill="none" stroke="#DC0000" stroke-width="6"/></svg><div><p class="r-estado"><span>Activa</span><small data-r-n></small></p><p class="r-que" data-r-que></p><p>Zona Restringida - Muelle 5</p><p class="r-dato"><b data-r-s></b> Tiempo detenido</p></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Recreation of the Demo tab, with made-up data. Press “Iniciar demo” (start demo).</figcaption>
+    </figure>
+    <div class="terminal" data-gesto="baja">
+      <div class="dos"><pre tabindex="0" aria-label="Commands for demo mode: Terminal 1: backend"><code><span># Terminal 1: backend</span>
+git clone https://github.com/LimitCodev/VigiaCallao
 cd VigiaCallao/backend
 python -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt opencv-python
-python app.py
-
-<span># in another terminal, from VigiaCallao/</span>
-cd frontend &amp;&amp; cp .env.example .env
-flutter pub get &amp;&amp; flutter run -d linux</code></pre>
+python app.py</code></pre>
+      <pre tabindex="0" aria-label="Commands for demo mode: Terminal 2: console"><code><span># in another terminal, from VigiaCallao/</span>
+cd frontend
+cp .env.example .env
+flutter pub get
+flutter run -d linux</code></pre></div>
       <p>Sign in with a <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/backend/routes/auth.py">test user</a>, open the Demo tab and press “Iniciar demo”. The console is in Spanish.</p>
     </div>
   </div>
@@ -200,28 +219,30 @@ flutter pub get &amp;&amp; flutter run -d linux</code></pre>
 
 <section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
   <div class="ancho">
-    <h2 id="t-preguntas">Before you let it watch</h2>
+    <h2 id="t-preguntas" data-gesto="pinta">Before you let it watch</h2>
     <div class="lista-preguntas">
-      <details open><summary>Does it read plates or recognize people?</summary><p>No. It looks for three things: cars, buses and trucks. But the alert snapshot stores the whole frame, so any plate or person visible in it is stored too. Keep that in mind when you frame the shot.</p></details>
-      <details><summary>Is it ready for a working port?</summary><p>Not yet. Today it handles one video at a time with one rectangular zone, the console uses demo accounts, and reading or changing alerts isn’t password-protected. It is good for trying the idea, not for leaving open on the internet.</p></details>
-      <details><summary>Do I need new cameras?</summary><p>Not if yours streams over RTSP: put its address in the settings. It also reads a video file.</p></details>
-      <details><summary>What if the truck creeps forward to dodge the count?</summary><p>It still counts. The clock measures time inside the zone, not standing still. It resets only when the truck leaves.</p></details>
-      <details><summary>What if the camera loses sight of it?</summary><p>Its clock is cleared and starts over when it reappears. If something often blocks the zone, pick another angle.</p></details>
-      <details><summary>What does it cost?</summary><p>The code is free and open under the MIT license. The YOLO detector comes from Ultralytics and has its own license: check it before commercial use.</p></details>
+      <details open data-gesto="entra" style="--i:1"><summary>Does it read plates or recognize people?</summary><div class="resp"><p>No. It looks for three things: cars, buses and trucks. But the alert snapshot stores the whole frame, so any plate or person visible in it is stored too. Keep that in mind when you frame the shot.</p></div></details>
+      <details data-gesto="entra" style="--i:2"><summary>Is it ready for a working port?</summary><div class="resp"><p>Not yet. Today it handles one video at a time with one rectangular zone, the console uses demo accounts, and reading or changing alerts isn’t password-protected. It is good for trying the idea, not for leaving open on the internet.</p></div></details>
+      <details data-gesto="entra" style="--i:3"><summary>Do I need new cameras?</summary><div class="resp"><p>Not if yours streams over RTSP: put its address in the settings. It also reads a video file.</p></div></details>
+      <details data-gesto="entra" style="--i:4"><summary>What if the truck creeps forward to dodge the count?</summary><div class="resp"><p>It still counts. The clock measures time inside the zone, not standing still. It resets only when the truck leaves.</p></div></details>
+      <details data-gesto="entra" style="--i:5"><summary>What if the camera loses sight of it?</summary><div class="resp"><p>Its clock is cleared and starts over when it reappears. If something often blocks the zone, pick another angle.</p></div></details>
+      <details data-gesto="entra" style="--i:6"><summary>What does it cost?</summary><div class="resp"><p>The code is free and open under the MIT license. The YOLO detector comes from Ultralytics and has its own license: check it before commercial use.</p></div></details>
     </div>
   </div>
 </section>
 
+</div>
+
 <section class="cierre" aria-labelledby="t-cierre">
   <div class="ancho">
-    <h2 id="t-cierre">The next one to linger is already on the clock</h2>
-    <p class="acciones"><a class="boton" href="https://github.com/LimitCodev/VigiaCallao">See the code on GitHub</a><a class="boton linea" href="#probar">Try the zone again</a></p>
+    <h2 id="t-cierre" data-gesto="pinta">The next one to linger is already on the clock</h2>
+    <p class="acciones"><a class="boton" href="https://github.com/LimitCodev/VigiaCallao">See the code</a><a class="boton linea" href="#probar">Try the zone</a></p>
     <p class="quien">Made by <a href="https://github.com/LimitCodev">Alex Josue Ynocencio Callirgos</a></p>
   </div>
   <svg class="muelle" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 34h1440M0 146h1440" stroke="#F6BD16" stroke-width="6"/><path d="M0 90h1440" stroke="#D8D5CA" stroke-width="5" stroke-dasharray="46 40" opacity=".6"/><g class="se-va"><use href="#camion" x="560" y="48" width="300" height="84"/><rect class="caja-det verde" x="551" y="39" width="318" height="102"/></g></svg>
 </section>
 </main>
 
-<footer class="pie"><div class="ancho"><p>VigíaCallao, 2026. License: <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/LICENSE">MIT</a></p><p><a href="../" hreflang="es" lang="es">Leer en español</a></p><p>The yards on this page are drawings: no real cameras, plates or people.</p></div></footer>
+<footer class="pie"><div class="ancho"><p>VigíaCallao, 2026. License: <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/LICENSE">MIT</a></p><p>The yards on this page are drawings: no real cameras, plates or people.</p></div></footer>
 </body>
 </html>

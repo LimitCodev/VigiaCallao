@@ -1,3 +1,48 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página no encontrada: VigíaCallao</title><meta name="robots" content="noindex"><link rel="icon" href="/VigiaCallao/site/icono.svg" type="image/svg+xml"><link rel="stylesheet" href="/VigiaCallao/site/base.css"></head>
-<body><main class="ancho" style="padding:18vh 0"><h1>Este vehículo salió de la zona</h1><p class="frase">La dirección no existe. <span lang="en">This page does not exist.</span></p><p class="acciones"><a class="boton" href="/VigiaCallao/">Ir al inicio</a><a class="boton linea" href="/VigiaCallao/en/" lang="en">Go to the English page</a></p></main></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada: VigíaCallao</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#D8D5CA">
+<script>document.documentElement.classList.add("js",...(matchMedia("(prefers-reduced-motion: reduce)").matches?[]:["mueve"]))</script>
+<link rel="icon" href="/VigiaCallao/site/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/VigiaCallao/site/base.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="camion" viewBox="0 0 300 84">
+    <rect x="3" y="7" width="296" height="76" rx="7" fill="#000" opacity=".22"/>
+    <path d="M52 30h30v24H52z" fill="#33393e"/>
+    <rect x="1" y="9" width="58" height="66" rx="9" fill="#F4F2EA"/>
+    <path d="M9 15h13v54H9q-5-27 0-54Z" fill="#23282D"/>
+    <path d="M30 18h22v48H30z" fill="#DEDBD0"/>
+    <path d="M16 3h9v6h-9zM16 75h9v6h-9z" fill="#23282D"/>
+    <rect x="74" y="3" width="224" height="78" rx="2" fill="var(--caja,#1B3A6B)"/>
+    <path d="M86 8v68M98 8v68M110 8v68M122 8v68M134 8v68M146 8v68M158 8v68M170 8v68M182 8v68M194 8v68M206 8v68M218 8v68M230 8v68M242 8v68M254 8v68M266 8v68M278 8v68M290 8v68" stroke="#fff" stroke-opacity=".17" stroke-width="4"/>
+    <path d="M74 3h8v8h-8zM290 3h8v8h-8zM74 73h8v8h-8zM290 73h8v8h-8z" fill="#fff" opacity=".45"/>
+  </symbol></svg>
+<div class="sombra" aria-hidden="true"><svg viewBox="0 0 520 900" preserveAspectRatio="xMidYMid meet"><path d="M56 250h54v400H56zM410 250h54v400h-54zM0 372h520v30H0zM0 498h520v30H0z"/><path d="M214 352h92v196h-92z"/><path d="M166 416h188v68H166z"/></svg></div>
+<header class="cabecera con-accion">
+  <a class="marca" href="/VigiaCallao/"><img src="/VigiaCallao/site/icono.svg" width="34" height="34" alt=""><span>VigíaCallao</span></a>
+  <button class="pausa" type="button" data-pausa aria-pressed="false" aria-label="Pausar el movimiento"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i-pausa" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="i-sigue" d="M5 2.5v15l12-7.5z"/></svg></button>
+</header>
+<main class="perdido">
+  <div class="ancho">
+    <h1><span>Este vehículo</span> <span>salió de la zona</span></h1>
+    <p class="frase">La dirección no existe. <span lang="en">This page does not exist.</span></p>
+    <p class="acciones"><a class="boton" href="/VigiaCallao/">Ir al inicio</a><a class="boton linea" href="/VigiaCallao/en/" lang="en" hreflang="en">Go to the English page</a></p>
+  </div>
+  <svg class="muelle" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 20h1440M0 160h1440" stroke="#F6BD16" stroke-width="6"/><path d="M0 90h1440" stroke="#D8D5CA" stroke-width="5" stroke-dasharray="46 40" opacity=".6"/><g class="se-va"><use href="#camion" x="520" y="48" width="300" height="84"/><rect class="caja-det verde" x="511" y="39" width="318" height="102"/></g></svg>
+</main>
+<footer class="pie"><div class="ancho"><p>VigíaCallao, 2026. Licencia <a href="https://github.com/LimitCodev/VigiaCallao/blob/main/LICENSE">MIT</a></p></div></footer>
+<script>
+const b = document.querySelector('[data-pausa]'), g = document.querySelector('.sombra').getAnimations()[0];
+b.onclick = () => {
+  const p = document.documentElement.toggleAttribute('data-pausado');
+  b.setAttribute('aria-pressed', p); b.setAttribute('aria-label', p ? 'Reanudar el movimiento' : 'Pausar el movimiento');
+  if (g) (function frena() { const m = p ? 0 : 1; if (document.documentElement.hasAttribute('data-pausado') !== p) return; g.playbackRate += (m - g.playbackRate) * .12; if (Math.abs(m - g.playbackRate) > .02) requestAnimationFrame(frena); else g.playbackRate = m; })();
+};
+</script>
+</body>
+</html>
